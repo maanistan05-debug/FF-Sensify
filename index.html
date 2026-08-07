@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANAV SENSI MAKER - Ultimate Aim Lock Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Wallpaper -->
+    <div class="bg-wallpaper"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Music Player Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=action-cyberpunk-112388.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-control" id="musicBtn" title="Toggle Free Fire Background Music">
+        <span id="musicIcon">🎵</span> <span id="musicText">Play BG Music</span>
+    </div>
+
+    <div class="card">
+        <header>
+            <h1>MANAV <span>SENSI MAKER</span></h1>
+            <p class="tagline">⚡ AI Dynamic Hardware Aim-Lock Engine</p>
+        </header>
+
+        <form id="sensiForm">
+            <!-- Brand Selection -->
+            <div class="field">
+                <label for="brandSelect">1. Select Mobile Brand</label>
+                <select id="brandSelect" required>
+                    <option value="">-- Choose Brand --</option>
+                    <option value="Infinix">Infinix</option>
+                    <option value="Tecno">Tecno</option>
+                    <option value="Xiaomi / Redmi / Poco">Xiaomi / Redmi / Poco</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="Realme">Realme</option>
+                    <option value="Vivo">Vivo</option>
+                    <option value="Oppo">Oppo</option>
+                    <option value="Apple (iPhone)">Apple (iPhone)</option>
+                    <option value="OnePlus">OnePlus</option>
+                    <option value="iQOO">iQOO</option>
+                    <option value="Motorola">Motorola</option>
+                    <option value="Other">Other / Custom Model</option>
+                </select>
+            </div>
+
+            <!-- Model Search -->
+            <div class="field">
+                <label for="deviceSearch">2. Select Mobile Model</label>
+                <div class="search-box-container">
+                    <input type="text" id="deviceSearch" placeholder="🔍 Type model (e.g. Smart 20, Hot 40, Redmi 12...)" autocomplete="off" required>
+                    <div id="deviceDropdown" class="dropdown-list hidden"></div>
+                </div>
+            </div>
+
+            <!-- Dynamic Specs (Shown after selecting mobile) -->
+            <div id="dynamicSpecs" class="field-group">
+                <div class="field-row">
+                    <div class="field">
+                        <label for="ramSelect">3. Select RAM</label>
+                        <select id="ramSelect">
+                            <option value="2GB">2 GB</option>
+                            <option value="3GB">3 GB</option>
+                            <option value="4GB" selected>4 GB</option>
+                            <option value="6GB">6 GB</option>
+                            <option value="8GB">8 GB</option>
+                            <option value="12GB">12 GB</option>
+                            <option value="16GB">16 GB</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="refreshRateSelect">4. Screen Refresh Rate</label>
+                        <select id="refreshRateSelect">
+                            <option value="60">60 Hz (Standard)</option>
+                            <option value="90" selected>90 Hz (Smooth)</option>
+                            <option value="120">120 Hz (Ultra)</option>
+                            <option value="144">144 Hz (Pro eSports)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- DPI Option Selection -->
+                <div class="field">
+                    <label for="dpiModeSelect">5. DPI Configuration Mode</label>
+                    <select id="dpiModeSelect">
+                        <option value="default">Default DPI (No DPI Change - Safe Mode)</option>
+                        <option value="with_dpi" selected>With Custom DPI (Maximum Aim Lock Boost)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Combat Mode -->
+            <div class="field">
+                <label for="gameMode">6. Combat / Weapon Range Mode</label>
+                <select id="gameMode">
+                    <option value="allrange">All Weapons & Ranges (Universal Magnet Aim Lock)</option>
+                    <option value="close">Extreme Close / Close Range (SMG / Shotgun Drag)</option>
+                    <option value="midlong">Mid & Long Range (AR / One-Tap Headshot)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn" id="generateBtn">ANALYZE HARDWARE & GENERATE AIM LOCK</button>
+        </form>
+
+        <div id="loading" class="loading-box hidden">
+            <div class="spinner"></div>
+            <p id="loadText">Analyzing Mobile Hardware, RAM, Screen Hz & DPI Engine...</p>
+        </div>
+
+        <div id="results" class="results-box hidden">
+            <h2 id="resDeviceTitle">MAGNETIC AIM-LOCK SENSITIVITY</h2>
+            <div id="resSummary" class="summary-badge"></div>
+
+            <div class="tab-content">
+                <div class="grid">
+                    <div class="box"><span>General</span> <b id="dGen">0</b></div>
+                    <div class="box"><span>Red Dot</span> <b id="dRed">0</b></div>
+                    <div class="box"><span>2x Scope</span> <b id="d2x">0</b></div>
+                    <div class="box"><span>4x Scope</span> <b id="d4x">0</b></div>
+                    <div class="box"><span>Sniper Scope</span> <b id="dSnip">0</b></div>
+                    <div class="box"><span>Free Look</span> <b id="dFree">0</b></div>
+                </div>
+                <div class="footer-info">
+                    <p>Calculated DPI: <span id="resDpiValue">Default (360)</span></p>
+                    <p>Fire Button Size: <span id="resFireValue">42%</span></p>
+                </div>
+                <div class="aim-note" id="aimNote">
+                    🎯 <b>Magnet Aim Lock Active:</b> Calibrated for all guns, close-to-long ranges, and zero recoil drag!
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Designed and Developed by <span>MANAV</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
